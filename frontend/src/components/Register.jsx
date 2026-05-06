@@ -14,7 +14,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/auth/register', form);
+      axios.post(`${process.env.REACT_APP_API_URL}/api/auth/register`, form)
       alert('Registration successful! Please login.');
       navigate('/login');
     } catch (err) {
