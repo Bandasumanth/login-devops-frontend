@@ -10,6 +10,10 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write
+      contents: read
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -23,9 +27,15 @@ jobs:
         working-directory: ./backend
         run: npm install
 
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_FB098CC324604A7FA6B90FCA769576AE }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_7ABCFE3BF0E5414DB70F2982ACEFFF47 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_2670C81D49354C1FBFEDED4523917634 }}
+
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'devops-login-backend'
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
           package: ./backend
